@@ -2,6 +2,7 @@ package id.my.hendisantika.crudcustomervaadin.ui;
 
 import com.vaadin.flow.data.provider.ListDataProvider;
 import com.vaadin.flow.server.VaadinRequest;
+import id.my.hendisantika.crudcustomervaadin.CrudCustomerVaadinApplication;
 import id.my.hendisantika.crudcustomervaadin.entity.Customer;
 import id.my.hendisantika.crudcustomervaadin.repository.CustomerRepository;
 import jakarta.annotation.PostConstruct;
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.AutoConfigurationPackage;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Configuration;
@@ -108,6 +110,7 @@ class MainViewTests {
     }
 
     @Configuration
+    @AutoConfigurationPackage(basePackageClasses = CrudCustomerVaadinApplication.class)
     @EnableAutoConfiguration(exclude = com.vaadin.flow.spring.SpringBootAutoConfiguration.class)
     static class Config {
 

@@ -4,10 +4,11 @@ import id.my.hendisantika.crudcustomervaadin.entity.Customer;
 import id.my.hendisantika.crudcustomervaadin.repository.CustomerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentMatcher;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.BDDMockito.then;
@@ -22,7 +23,7 @@ import static org.mockito.BDDMockito.then;
  * Time: 07.06
  * To change this template use File | Settings | File Templates.
  */
-@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 class CustomerEditorTests {
 
     private static final String FIRST_NAME = "Monkey";

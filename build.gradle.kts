@@ -14,7 +14,7 @@ java {
     }
 }
 
-extra["vaadinVersion"] = "24.5.4"
+extra["vaadinVersion"] = "25.3.7"
 
 configurations {
     compileOnly {
