@@ -1,8 +1,8 @@
 plugins {
     java
-    id("org.springframework.boot") version "4.2.0"
-    id("io.spring.dependency-management") version "1.1.7"
-    id("com.vaadin") version "25.3.7"
+    alias(libs.plugins.spring.boot)
+    alias(libs.plugins.spring.dependency.management)
+    alias(libs.plugins.vaadin)
 }
 
 group = "id.my.hendisantika"
@@ -13,8 +13,6 @@ java {
         languageVersion = JavaLanguageVersion.of(25)
     }
 }
-
-extra["vaadinVersion"] = "25.3.7"
 
 configurations {
     compileOnly {
@@ -29,7 +27,7 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("com.vaadin:vaadin-spring-boot-starter:${properties["vaadinVersion"]}")
+    implementation(libs.vaadin.spring.boot.starter)
     runtimeOnly("com.h2database:h2")
     compileOnly("org.projectlombok:lombok")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
@@ -41,7 +39,7 @@ dependencies {
 
 dependencyManagement {
     imports {
-        mavenBom("com.vaadin:vaadin-bom:${property("vaadinVersion")}")
+        mavenBom("com.vaadin:vaadin-bom:${libs.versions.vaadin.get()}")
     }
 }
 

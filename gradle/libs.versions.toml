@@ -1,0 +1,15 @@
+[versions]
+spring-boot = "4.2.0"
+spring-dependency-management = "1.1.7"
+# Single source of truth for both the Vaadin Gradle plugin and the Vaadin BOM,
+# so Dependabot always bumps them together.
+vaadin = "25.3.7"
+
+[libraries]
+vaadin-bom = { module = "com.vaadin:vaadin-bom", version.ref = "vaadin" }
+vaadin-spring-boot-starter = { module = "com.vaadin:vaadin-spring-boot-starter" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+vaadin = { id = "com.vaadin", version.ref = "vaadin" }
